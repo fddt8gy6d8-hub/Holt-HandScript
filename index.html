@@ -1,24 +1,110 @@
-Holt HandScript — MLB The Show 26 flips
-Skip to budget
-Holt HandScript
-Connecting
-Refresh
-What should I buy?
-Give me a budget and I'll pick the flips that earn the most after the 10% sale tax.
-Budget in stubs
-Find my best flip
-Or browse the market
-Search
-Sort by
-Best profit
-Best return
-Fastest profit
-Cheapest first
-All series
-Saved
-Clear filters
-Nothing matches those filters.
-These are listing prices, not confirmed fills. A wide gap between ask and bid usually
-means the ask is stale, so open a card before you commit.
-Prices refresh every 3 seconds, so the list keeps itself current. The community feed
-publishes a new snapshot about every 30 seconds, which is how often numbers really move.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta
+      name="description"
+      content="Holt HandScript scans MLB The Show 26 marketplace listings for practical flips."
+    />
+    <title>Holt HandScript — MLB The Show 26 flips</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#budget">Skip to budget</a>
+
+    <header class="bar">
+      <p class="brand">Holt HandScript</p>
+      <div class="status">
+        <p class="feed" id="feed">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="feedText">Connecting</span>
+        </p>
+        <button class="refresh" id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section aria-labelledby="ask-title">
+        <h1 id="ask-title">What should I buy?</h1>
+        <p class="lede">
+          Give me a budget and I'll pick the flips that earn the most after the 10% sale tax.
+        </p>
+
+        <form class="ask" id="ask">
+          <div class="field">
+            <label class="label" for="budget">Budget in stubs</label>
+            <input
+              id="budget"
+              name="budget"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="100,000"
+            />
+          </div>
+          <button class="go" type="submit">Find my best flip</button>
+        </form>
+
+        <div class="advice" id="advice" aria-live="polite"></div>
+      </section>
+
+      <section class="browse" aria-labelledby="browse-title">
+        <h2 id="browse-title">Or browse the market</h2>
+
+        <div class="controls">
+          <div class="field">
+            <label class="label" for="q">Search</label>
+            <input id="q" type="search" placeholder="Player or team" />
+          </div>
+          <div class="field field-sort">
+            <label class="label" for="sort">Sort by</label>
+            <select id="sort">
+              <option value="net">Best profit</option>
+              <option value="roi">Best return</option>
+              <option value="fast">Fastest profit</option>
+              <option value="price">Cheapest first</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label class="sr-only" for="minPrice">Minimum price</label>
+          <input id="minPrice" type="text" inputmode="numeric" placeholder="Min stubs" />
+          <label class="sr-only" for="maxPrice">Maximum price</label>
+          <input id="maxPrice" type="text" inputmode="numeric" placeholder="Max stubs" />
+          <label class="sr-only" for="series">Series</label>
+          <select id="series">
+            <option value="">All series</option>
+          </select>
+          <button class="chip" id="savedOnly" type="button" aria-pressed="false">
+            <svg class="star-art" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />
+            </svg>
+            <span id="savedLabel">Saved</span>
+          </button>
+          <button class="clear" id="clear" type="button" hidden>Clear filters</button>
+        </div>
+
+        <p class="result" id="result" aria-live="polite"></p>
+        <ul class="list" id="list" aria-label="Market flips"></ul>
+        <p class="empty" id="empty" hidden>Nothing matches those filters.</p>
+
+        <footer class="foot">
+          <p>
+            These are listing prices, not confirmed fills. A wide gap between ask and bid usually
+            means the ask is stale, so open a card before you commit.
+          </p>
+          <p>
+            Prices refresh every 3 seconds, so the list keeps itself current. The community feed
+            publishes a new snapshot about every 30 seconds, which is how often numbers really move.
+          </p>
+          <p id="note"></p>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

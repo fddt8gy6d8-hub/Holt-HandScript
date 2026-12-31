@@ -39,6 +39,17 @@
     failed: false,
   };
 
+  var demoCards = [
+    { id: 'demo-1', name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', teamShort: 'Dodgers', ovr: 99, series: 'Live Series', buy: 74820, sell: 81240, gap: 1.1, change: 2.4 },
+    { id: 'demo-2', name: 'Aaron Judge', team: 'New York Yankees', teamShort: 'Yankees', ovr: 99, series: 'Live Series', buy: 68200, sell: 73900, gap: 1.1, change: -1.2 },
+    { id: 'demo-3', name: 'Paul Skenes', team: 'Pittsburgh Pirates', teamShort: 'Pirates', ovr: 99, series: 'Awards', buy: 52450, sell: 58100, gap: 1.2, change: 3.1 },
+    { id: 'demo-4', name: 'Elly De La Cruz', team: 'Cincinnati Reds', teamShort: 'Reds', ovr: 97, series: 'Live Series', buy: 18150, sell: 22400, gap: 1.3, change: 0 },
+    { id: 'demo-5', name: 'Bobby Witt Jr.', team: 'Kansas City Royals', teamShort: 'Royals', ovr: 98, series: 'Live Series', buy: 32750, sell: 36200, gap: 1.1, change: -0.8 },
+    { id: 'demo-6', name: 'Tarik Skubal', team: 'Detroit Tigers', teamShort: 'Tigers', ovr: 97, series: 'Awards', buy: 21600, sell: 24680, gap: 1.2, change: 1.7 },
+    { id: 'demo-7', name: 'Corey Seager', team: 'Texas Rangers', teamShort: 'Rangers', ovr: 96, series: 'Signature', buy: 14820, sell: 16120, gap: 1.1, change: 0 },
+    { id: 'demo-8', name: 'Jackson Chourio', team: 'Milwaukee Brewers', teamShort: 'Brewers', ovr: 95, series: 'Live Series', buy: 11280, sell: 12750, gap: 1.2, change: 2.1 },
+  ];
+
   /* ------------------------------------------------------------- formatting */
 
   function money(n) {
@@ -151,6 +162,9 @@
 
   function saveSaved() {
     clearTimeout(saveTimer);
+    try {
+      localStorage.setItem('holt-handscript-saved', JSON.stringify(state.saved));
+    } catch (e) {}
     saveTimer = setTimeout(function () {
       fetch(API_BASE + '/api/state', {
         method: 'PUT',
@@ -174,9 +188,19 @@
           state.saved = data.watch.filter(function (x) {
             return typeof x === 'string';
           });
+        } else {
+          try {
+            var local = JSON.parse(localStorage.getItem('holt-handscript-saved') || '[]');
+            state.saved = Array.isArray(local) ? local : [];
+          } catch (e) {}
         }
       })
-      .catch(function () {})
+      .catch(function () {
+        try {
+          var local = JSON.parse(localStorage.getItem('holt-handscript-saved') || '[]');
+          state.saved = Array.isArray(local) ? local : [];
+        } catch (e) {}
+      })
       .then(done);
   }
 
@@ -662,7 +686,19 @@
       })
       .catch(function () {
         state.loading = false;
-        if (!state.cards.length) state.failed = true;
+        if (!state.cards.length) {
+          state.cards = demoCards.slice();
+          state.meta = {
+            cards: state.cards,
+            fetchedAt: new Date().toISOString(),
+            stale: true,
+            scanned: state.cards.length,
+            twoSided: state.cards.length,
+            watch: { spanSec: 180, moved: 3 },
+          };
+          state.failed = false;
+          fillSeries();
+        }
       })
       .then(function () {
         fetching = false;
