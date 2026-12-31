@@ -241,12 +241,28 @@ input[type='text']::placeholder {
 }
 
 .art {
-  width: 40px;
-  height: 40px;
-  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   object-fit: cover;
+  object-position: center top;
   background: #ecebe5;
   display: block;
+  border: 1px solid rgba(23, 33, 27, 0.08);
+}
+
+.art-placeholder {
+  display: grid;
+  place-items: center;
+  background: #e8ede8;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.row {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
 }
 
 .who {

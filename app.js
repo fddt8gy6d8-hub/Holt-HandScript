@@ -40,14 +40,14 @@
   };
 
   var demoCards = [
-    { id: 'demo-1', name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', teamShort: 'Dodgers', ovr: 99, series: 'Live Series', buy: 74820, sell: 81240, gap: 1.1, change: 2.4 },
-    { id: 'demo-2', name: 'Aaron Judge', team: 'New York Yankees', teamShort: 'Yankees', ovr: 99, series: 'Live Series', buy: 68200, sell: 73900, gap: 1.1, change: -1.2 },
-    { id: 'demo-3', name: 'Paul Skenes', team: 'Pittsburgh Pirates', teamShort: 'Pirates', ovr: 99, series: 'Awards', buy: 52450, sell: 58100, gap: 1.2, change: 3.1 },
-    { id: 'demo-4', name: 'Elly De La Cruz', team: 'Cincinnati Reds', teamShort: 'Reds', ovr: 97, series: 'Live Series', buy: 18150, sell: 22400, gap: 1.3, change: 0 },
-    { id: 'demo-5', name: 'Bobby Witt Jr.', team: 'Kansas City Royals', teamShort: 'Royals', ovr: 98, series: 'Live Series', buy: 32750, sell: 36200, gap: 1.1, change: -0.8 },
-    { id: 'demo-6', name: 'Tarik Skubal', team: 'Detroit Tigers', teamShort: 'Tigers', ovr: 97, series: 'Awards', buy: 21600, sell: 24680, gap: 1.2, change: 1.7 },
-    { id: 'demo-7', name: 'Corey Seager', team: 'Texas Rangers', teamShort: 'Rangers', ovr: 96, series: 'Signature', buy: 14820, sell: 16120, gap: 1.1, change: 0 },
-    { id: 'demo-8', name: 'Jackson Chourio', team: 'Milwaukee Brewers', teamShort: 'Brewers', ovr: 95, series: 'Live Series', buy: 11280, sell: 12750, gap: 1.2, change: 2.1 },
+    { id: 'demo-1', name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', teamShort: 'Dodgers', ovr: 99, series: 'Live Series', buy: 74820, sell: 81240, gap: 1.1, change: 2.4, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/660271/headshot/67/current.png' },
+    { id: 'demo-2', name: 'Aaron Judge', team: 'New York Yankees', teamShort: 'Yankees', ovr: 99, series: 'Live Series', buy: 68200, sell: 73900, gap: 1.1, change: -1.2, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/592450/headshot/67/current.png' },
+    { id: 'demo-3', name: 'Paul Skenes', team: 'Pittsburgh Pirates', teamShort: 'Pirates', ovr: 99, series: 'Awards', buy: 52450, sell: 58100, gap: 1.2, change: 3.1, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/694973/headshot/67/current.png' },
+    { id: 'demo-4', name: 'Elly De La Cruz', team: 'Cincinnati Reds', teamShort: 'Reds', ovr: 97, series: 'Live Series', buy: 18150, sell: 22400, gap: 1.3, change: 0, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/682829/headshot/67/current.png' },
+    { id: 'demo-5', name: 'Bobby Witt Jr.', team: 'Kansas City Royals', teamShort: 'Royals', ovr: 98, series: 'Live Series', buy: 32750, sell: 36200, gap: 1.1, change: -0.8, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/677951/headshot/67/current.png' },
+    { id: 'demo-6', name: 'Tarik Skubal', team: 'Detroit Tigers', teamShort: 'Tigers', ovr: 97, series: 'Awards', buy: 21600, sell: 24680, gap: 1.2, change: 1.7, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/669373/headshot/67/current.png' },
+    { id: 'demo-7', name: 'Corey Seager', team: 'Texas Rangers', teamShort: 'Rangers', ovr: 96, series: 'Signature', buy: 14820, sell: 16120, gap: 1.1, change: 0, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/572122/headshot/67/current.png' },
+    { id: 'demo-8', name: 'Jackson Chourio', team: 'Milwaukee Brewers', teamShort: 'Brewers', ovr: 95, series: 'Live Series', buy: 11280, sell: 12750, gap: 1.2, change: 2.1, img: 'https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/694192/headshot/67/current.png' },
   ];
 
   /* ------------------------------------------------------------- formatting */
@@ -119,6 +119,18 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  function initials(name) {
+    return String(name)
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(function (part) {
+        return part.charAt(0);
+      })
+      .join('')
+      .toUpperCase();
   }
 
   function digits(el) {
@@ -443,11 +455,9 @@
       '" aria-expanded="' +
       (open ? 'true' : 'false') +
       '">' +
-      (c.img
-        ? '<img class="art" src="' +
-          esc(c.img) +
-          '" alt="" width="40" height="40" loading="lazy" decoding="async" />'
-        : '<span class="art" aria-hidden="true"></span>') +
+      '<span class="art art-placeholder" aria-hidden="true">' +
+      esc(initials(c.name)) +
+      '</span>' +
       '<span class="who"><span class="name">' +
       esc(c.name) +
       '</span><span class="sub">' +
